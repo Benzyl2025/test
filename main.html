@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki 实用组件展示</title>
+    <style>
+        /* 基础样式 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+        }
+        
+        .component-demo {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .demo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+        
+        /* 主页动画按钮样式 */
+        .breathing-button-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        /* 呼吸灯样式 */
+        .breathing-light {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: breathing 2s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        /* 呼吸灯动画 */
+        @keyframes breathing {
+            0% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        /* 按钮图片样式 */
+        .button-image {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+        
+        .breathing-button-container:hover .button-image {
+            transform: scale(1.05);
+        }
+        
+        /* 点击提示样式 */
+        .click-to-go {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 3;
+        }
+        
+        .breathing-button-container:hover .click-to-go {
+            opacity: 1;
+        }
+        
+        /* 侧边栏高亮样式 */
+        .sidebar-highlight-demo {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            gap: 20px;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        /* 内容区域样式 */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .content-area h1 {
+            color: #2c3e50;
+            margin-top: 40px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .content-area h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-left: 10px;
+        }
+        
+        /* 侧边栏导航样式 */
+        .sidebar-nav {
+            width: 250px;
+            overflow-y: auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        
+        .sidebar-nav h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .sidebar-menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            text-decoration: none;
+            color: #34495e;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        /* 高亮状态 */
+        .sidebar-menu li.active > a {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        /* 二级菜单样式 */
+        .sidebar-menu ul {
+            list-style-type: none;
+            padding-left: 20px;
+            margin: 5px 0 0 0;
+            display: none; /* 默认隐藏二级菜单 */
+        }
+        
+        /* 展开二级菜单 */
+        .sidebar-menu li.active > ul {
+            display: block;
+        }
+        
+        .sidebar-menu ul li a {
+            padding: 6px 12px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Wiki 实用组件</h1>
+    <p>以下是为优化 Wiki 内容呈现效果和使用体验设计的实用组件</p>
+    
+    <!-- 主页动画按钮演示 -->
+    <div class="component-demo">
+        <h2>1. 主页动画按钮</h2>
+        <div class="demo-container">
+            <div class="breathing-button-container">
+                <!-- 呼吸灯图片 -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='%233498db' opacity='0.3'/%3E%3C/svg%3E" alt="呼吸灯" class="breathing-light">
+                <!-- 按钮图片 -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='10' fill='%233498db'/%3E%3Ctext x='50' y='55' font-family='Arial' font-size='14' fill='white' text-anchor='middle'%3EWiki 主页%3C/text%3E%3C/svg%3E" alt="按钮" class="button-image">
+                <!-- 点击提示 -->
+                <div class="click-to-go">Click to go</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 侧边栏高亮演示 -->
+    <div class="component-demo">
+        <h2>2. 侧边栏高亮</h2>
+        <div class="demo-container">
+            <div class="sidebar-highlight-demo">
+                <!-- 内容区域 -->
+                <div class="content-area">
+                    <h1 id="section1">章节一：Wiki 基础介绍</h1>
+                    <p>这是章节一的内容...</p>
+                    <p>Wiki是一种在网络上开放且可供多人协同创作的超文本系统，由沃德·坎宁安于1995年首先开发。Wiki技术支持面向社群的协作式写作，同时也包括一组支持这种写作的辅助工具。</p>
+                    
+                    <h2 id="section1-1">1.1 Wiki的历史</h2>
+                    <p>Wiki的概念始于1994年，沃德·坎宁安为了方便模式社群的交流而建立了第一个Wiki系统——WikiWikiWeb。</p>
+                    
+                    <h2 id="section1-2">1.2 Wiki的特点</h2>
+                    <p>Wiki具有使用方便、开放、可协同创作等特点，允许任何用户使用浏览器修改网站内容。</p>
+                    
+                    <h1 id="section2">章节二：Wiki 使用指南</h1>
+                    <p>这是章节二的内容...</p>
+                    <p>使用Wiki前，需要了解一些基本的编辑规则和操作方法，这样才能更好地参与到Wiki的协作创作中。</p>
+                    
+                    <h2 id="section2-1">2.1 注册与登录</h2>
+                    <p>大多数Wiki系统都需要用户注册账号才能进行编辑操作，注册后可以登录并开始编辑内容。</p>
+                    
+                    <h2 id="section2-2">2.2 编辑规则</h2>
+                    <p>Wiki有一套通用的编辑规则，包括命名规范、内容格式、引用来源等，用户需要遵守这些规则。</p>
+                    
+                    <h2 id="section2-3">2.3 高级功能</h2>
+                    <p>除了基本的编辑功能外，Wiki还提供了一些高级功能，如版本历史、讨论页、分类管理等。</p>
+                    
+                    <h1 id="section3">章节三：Wiki 内容管理</h1>
+                    <p>这是章节三的内容...</p>
+                    <p>有效的内容管理是保持Wiki质量的关键，需要定期更新和维护内容，确保信息的准确性和完整性。</p>
+                </div>
+                
+                <!-- 侧边栏导航 -->
+                <div class="sidebar-nav">
+                    <h3>文章大纲</h3>
+                    <ul class="sidebar-menu" id="sidebar-menu">
+                        <!-- 侧边栏内容将通过JavaScript动态生成 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 主页动画按钮JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取按钮容器
+            const buttonContainer = document.querySelector('.breathing-button-container');
+            
+            // 监听点击事件，实现页面跳转
+            buttonContainer.addEventListener('click', function() {
+                // 这里可以替换为实际的跳转链接
+                window.location.href = 'https://example.com/wiki-home';
+            });
+            
+            // 侧边栏高亮JavaScript代码
+            function initSidebarHighlight() {
+                // 获取所有一级和二级标题
+                const headings = document.querySelectorAll('.content-area h1[id], .content-area h2[id]');
+                
+                // 创建邻接表存储标题关系
+                const headingMap = new Map();
+                let currentLevel1 = null;
+                
+                // 遍历标题构建层级关系
+                headings.forEach(heading => {
+                    const id = heading.id;
+                    const text = heading.textContent;
+                    const level = parseInt(heading.tagName.substring(1));
+                    
+                    if (level === 1) {
+                        currentLevel1 = id;
+                        headingMap.set(id, {
+                            text: text,
+                            level: level,
+                            children: [],
+                            element: heading
+                        });
+                    } else if (level === 2 && currentLevel1) {
+                        headingMap.get(currentLevel1).children.push({
+                            id: id,
+                            text: text,
+                            level: level,
+                            element: heading
+                        });
+                    }
+                });
+                
+                // 生成侧边栏菜单
+                const sidebarMenu = document.getElementById('sidebar-menu');
+                sidebarMenu.innerHTML = '';
+                
+                headingMap.forEach((heading, id) => {
+                    // 创建一级菜单项
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a href="#${id}">${heading.text}</a>`;
+                    
+                    // 如果有二级标题，创建二级菜单
+                    if (heading.children.length > 0) {
+                        const ul = document.createElement('ul');
+                        heading.children.forEach(child => {
+                            const childLi = document.createElement('li');
+                            childLi.innerHTML = `<a href="#${child.id}">${child.text}</a>`;
+                            ul.appendChild(childLi);
+                        });
+                        li.appendChild(ul);
+                    }
+                    
+                    sidebarMenu.appendChild(li);
+                });
+                
+                // 滚动监听函数
+                function onScroll() {
+                    let currentHeading = null;
+                    
+                    // 遍历所有标题，找到当前视窗中最上面的标题
+                    headings.forEach(heading => {
+                        const rect = heading.getBoundingClientRect();
+                        if (rect.top <= 100) {
+                            currentHeading = heading;
+                        }
+                    });
+                    
+                    // 移除所有高亮状态
+                    document.querySelectorAll('.sidebar-menu li').forEach(li => {
+                        li.classList.remove('active');
+                    });
+                    
+                    if (currentHeading) {
+                        const id = currentHeading.id;
+                        const level = parseInt(currentHeading.tagName.substring(1));
+                        
+                        // 高亮当前标题对应的菜单项
+                        const links = document.querySelectorAll('.sidebar-menu a');
+                        links.forEach(link => {
+                            if (link.getAttribute('href') === `#${id}`) {
+                                let li = link.parentElement;
+                                li.classList.add('active');
+                                
+                                // 如果是二级标题，还要高亮其父级一级标题
+                                if (level === 2) {
+                                    // 找到对应的一级标题
+                                    let parentLi = li.parentElement.parentElement;
+                                    parentLi.classList.add('active');
+                                }
+                            }
+                        });
+                    }
+                }
+                
+                // 初始执行一次
+                onScroll();
+                
+                // 添加滚动事件监听
+                window.addEventListener('scroll', onScroll);
+            }
+            
+            // 初始化侧边栏高亮
+            initSidebarHighlight();
+        });
+    </script>
+    </body>
+</html>
