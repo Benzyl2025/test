@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Animation</title>
+    <style>
+        /* 全局样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        /* 加载容器 */
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* 花朵容器 */
+        .flower-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+        
+        /* 花瓣旋转容器 - 带动所有花瓣绕花心旋转 */
+        .petals-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: rotate 4s linear infinite;
+        }
+        
+        /* 旋转动画 */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* 花瓣基础样式 - 使用伪元素实现花瓣形状，以便单独控制缩放 */
+        .petal {
+            position: absolute;
+            top: 100px;
+            left: 100px;
+            transform-origin: 50% 100%; /* 旋转中心设为花瓣底部中心，对准花心 */
+        }
+        
+        /* 花瓣形状 - 使用伪元素实现，初始状态隐藏，调整形状和朝向 */
+        .petal::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 120px;
+            background-color: #ae13eb; /* 紫色 */
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transform-origin: center 100%; /* 旋转中心设为花瓣底部中心 */
+            opacity: 0; /* 初始状态隐藏 */
+            transform: scale(0) rotate(180deg); /* 初始状态缩小，花瓣倒置使尖端指向花心 */
+        }
+        
+        /* 缩放动画 - 完整周期8秒，确保2秒完整显示期和2秒空白期 */
+        @keyframes scale {
+            /* 初始状态：隐藏 */
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(180deg);
+            }
+            /* 放大显示阶段 - 依次显示花瓣 */
+            25% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+            /* 完整显示期 - 所有花瓣都显示后，保持2秒 */
+            26%, 50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+            /* 缩小消失阶段 - 依次消失花瓣 */
+            75% {
+                opacity: 0;
+                transform: scale(0) rotate(180deg);
+            }
+            /* 空白期 - 所有花瓣都消失后，保持2秒 */
+            76%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(180deg);
+            }
+        }
+        
+        /* 旋转动画         @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* 花瓣1 - 标准60度间隔，确保对称，花瓣从花心向外辐射 */
+        .petal:nth-child(1) {
+            transform: rotate(0deg) translateY(-100px);
+        }
+        
+        .petal:nth-child(1)::before {
+            animation: scale 8s ease-in-out infinite 0s;
+        }
+        
+        /* 花瓣2 - 标准60度间隔，确保对称，花瓣从花心向外辐射 */
+        .petal:nth-child(2) {
+            transform: rotate(60deg) translateY(-100px);
+        }
+        
+        .petal:nth-child(2)::before {
+            animation: scale 8s ease-in-out infinite 0.2s;
+        }
+        
+        /* 花瓣3 - 标准60度间隔，确保对称，花瓣从花心向外辐射 */
+        .petal:nth-child(3) {
+            transform: rotate(120deg) translateY(-100px);
+        }
+        
+        .petal:nth-child(3)::before {
+            animation: scale 8s ease-in-out infinite 0.4s;
+        }
+        
+        /* 花瓣4 - 与花瓣1对称（相差180度），花瓣从花心向外辐射 */
+        .petal:nth-child(4) {
+            transform: rotate(180deg) translateY(-100px);
+        }
+        
+        .petal:nth-child(4)::before {
+            animation: scale 8s ease-in-out infinite 0.6s;
+        }
+        
+        /* 花瓣5 - 与花瓣2对称（相差180度），花瓣从花心向外辐射 */
+        .petal:nth-child(5) {
+            transform: rotate(240deg) translateY(-100px);
+        }
+        
+        .petal:nth-child(5)::before {
+            animation: scale 8s ease-in-out infinite 0.8s;
+        }
+        
+        /* 花瓣6 - 与花瓣3对称（相差180度），花瓣从花心向外辐射 */
+        .petal:nth-child(6) {
+            transform: rotate(300deg) translateY(-100px);
+        }
+        
+        .petal:nth-child(6)::before {
+            animation: scale 8s ease-in-out infinite 1s;
+        }
+        
+        /* 旋转容器添加旋转动画 */
+        .petals-container {
+            animation: rotate 4s linear infinite;
+        }
+        
+        /* 花芯样式 */
+        .flower-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background-color: #ffd93d;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        
+        /* Loading文字样式 */
+        .loading-text {
+            margin-top: 100px; /* 位置调下一些 */
+            font-size: 40px; /* 字号调大一些 */
+            color: #2ecc71;
+            font-weight: bold;
+            font-family: 'Berlin Sans FB', Arial, sans-serif;
+        }
+        
+        /* 省略号动画 */
+        .dots::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% {
+                content: '.';
+            }
+            40% {
+                content: '..';
+            }
+            60%, 100% {
+                content: '...';
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-container">
+        <div class="flower-container">
+            <!-- 花瓣旋转容器 -->
+            <div class="petals-container">
+                <!-- 6片花瓣 -->
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+            </div>
+            <!-- 花芯 -->
+            <div class="flower-center"></div>
+        </div>
+        <!-- Loading文字 -->
+        <div class="loading-text">Loading<span class="dots"></span></div>
+    </div>
+</body>
+</html>

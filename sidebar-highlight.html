@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wiki组作业2</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* 标题样式 */
+        h1 {
+            color: #2c3e50;
+            margin: 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin: 18px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        
+        /* 主容器样式 */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 组件演示容器样式 */
+        .component-demo {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        /* 演示内容容器样式 */
+        .demo-container {
+            margin-top: 20px;
+        }
+        
+        /* 侧边栏高亮演示容器 */
+        .sidebar-highlight-demo {
+            display: flex;
+            gap: 20px;
+        }
+        
+        /* 内容区域样式 */
+        .content-area {
+            flex: 1;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+        
+        /* 段落样式 */
+        .content-area p {
+            margin-bottom: 15px;
+            text-align: justify;
+            text-indent: 2em;
+        }
+        
+        /* 一级标题样式 */
+        .content-area h1 {
+            margin-left: 0;
+        }
+        
+        /* 二级标题样式 */
+        .content-area h2 {
+            margin-left: 1em;
+        }
+        
+        /* 三级标题样式 */
+        .content-area h3 {
+            margin-left: 2em;
+        }
+        
+        /* 侧边栏导航样式 */
+        .sidebar-nav {
+            width: 250px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        /* 侧边栏标题样式 */
+        .sidebar-nav h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        /* 侧边栏菜单样式 */
+        .sidebar-menu {
+            list-style-type: none;
+        }
+        
+        /* 侧边栏菜单项样式 */
+        .sidebar-menu li {
+            margin-bottom: 4px;
+        }
+        
+        /* 侧边栏链接样式 */
+        .sidebar-menu a {
+            display: block;
+            padding: 6px 12px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            font-size: 0.95em;
+        }
+        
+        /* 侧边栏链接悬停效果 */
+        .sidebar-menu a:hover {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        /* 二级菜单样式 */
+        .sidebar-menu ul {
+            list-style-type: none;
+            padding-left: 20px;
+            margin: 2px 0 6px 0;
+            display: none; /* 默认收缩隐藏二级菜单 */
+        }
+        
+        /* 二级菜单链接样式 */
+        .sidebar-menu ul a {
+            font-size: 0.9em;
+            padding: 5px 10px;
+        }
+        
+        /* 三级菜单样式 */
+        .sidebar-menu ul ul {
+            padding-left: 30px;
+            margin: 2px 0 4px 0;
+        }
+        
+        /* 三级菜单链接样式 */
+        .sidebar-menu ul ul a {
+            font-size: 0.85em;
+            padding: 4px 8px;
+        }
+        
+        /* 高亮状态 */
+        .sidebar-menu li.active > a {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* 展开二级菜单 */
+        .sidebar-menu li.active > ul {
+            display: block;
+        }
+        
+        /* 展开三级菜单 */
+        .sidebar-menu li.active li.active > ul {
+            display: block;
+        }
+        
+        /* 优化侧边栏滚动效果 */
+        .sidebar-nav {
+            overflow-y: auto;
+            max-height: 100%;
+        }
+        
+        /* 优化高亮样式 */
+        .sidebar-menu a {
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-menu li.active > a:hover {
+            background-color: #2980b9;
+        }
+        
+        /* 二级菜单链接样式 */
+        .sidebar-menu ul li a {
+            padding: 6px 12px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1>侧边栏高亮功能演示</h1>
+        
+        <!-- 侧边栏高亮演示 -->
+        <div class="component-demo">
+            <h2>侧边栏高亮</h2>
+            <div class="demo-container">
+                <div class="sidebar-highlight-demo">
+                    <!-- 内容区域 -->
+                    <div class="content-area">
+                        <h1 id="transportation">一、交通运输</h1>
+                        
+                        <h2 id="transportation-overview">1. 综述</h2>
+                        <p>珠海区位优越，港珠澳大桥竣工后，珠海成为中国内地唯一与中国香港、中国澳门同时陆路相连的城市。珠海是中国重要的口岸城市，设有拱北、横琴、青茂、港珠澳大桥珠海公路、珠澳跨境工业区 5 个陆运口岸，九洲港、湾仔港轮渡客运、珠海港、斗门港、万山港 5 个水运口岸，共 10 个国家一类口岸，是仅次于深圳的中国第二大口岸城市。</p>
+                        
+                        <h2 id="transportation-road">2. 公路</h2>
+                        <p>截至 2021 年底，珠海市公路通车里程 1479.53 千米 (含高速公路)，全市公路密度平均 85.20 千米 / 百平方千米。按行政等级划分：国道 131.43 千米，省道 331.18 千米，县道 166.44 千米，乡道 410.97 千米，村道 439.52 千米。按路面类型划分：水泥混凝土路 639.54 千米，沥青混凝土路 839.99 千米。按技术等级划分：高速公路 198.06 千米，一级公路 384.97 千米，二级公路 105.12 千米，三级公路 356.01 千米，四级公路 435.40 千米。全市有公路桥梁 470 座 (含高速公路) 13.90 万延米，其中特大桥 28 座 7.02 万延米、大桥 138 座 5.86 万延米、中桥 138 座 7522.95 延米、小桥 166 座 2738.35 延米。全市有公路隧道 18 座 3.78 万延米，其中特长隧道 4 座 2.07 延米、长隧道 6 座 1.37 延米、中隧道 2 座 1328.00 延米、短隧道 6 座 2119.00 延米。</p>
+                        <p>截至 2023 年年末，珠海市公路通车里程 1525.97 千米，比上年末增长 1.4%。其中，高速公路通车里程 248.38 千米，增长 11.0%。</p>
+                        <p>截至 2023 年 4 月，珠海境内的高速公路共有 8 条，包括京珠高速、江珠高速、广珠西线高速、西部沿海高速等。</p>
+                        
+                        <h2 id="transportation-railway">3. 铁路</h2>
+                        <p>2012 年 12 月 29 日广州 — 高栏港货运铁路通车。广珠铁路是全国为数不多的直接建到港区的货运铁路，不仅改写了珠江口西岸无货运铁路的历史，同时成为珠三角西岸连接华南、华中、西南等地区的重要的货运铁路干线。同年 12 月 31 日，广珠城轨铁路全线开通，珠海北站至珠海站区段新开通珠海、前山、明珠、唐家湾 4 个车站，自此，珠海从 “手无寸铁” 真正步入 “双铁” 时代。</p>
+                        <p>2015 年 11 月珠海开通直达北京、桂林两条跨线列车，拉开了珠海高铁时代的序幕，高速铁路实现了从无到有的跨越，珠海对外交通日益便捷。</p>
+                        <p>2019 年全市轨道交通通车里程达到 86.5 千米，较 2012 年的 25 千米增加 61.5 千米，年均增长 19.4%。</p>
+                        <p>截至 2023 年 “五一期间” 珠海市内 9 个城轨站发送旅客 42.9 万人次，到达旅客 44.6 万人次，累计旅客到发量突破 87 万人次。</p>
+                        
+                        <h2 id="transportation-railway-passenger">    3.1 客运铁路</h2>
+                        <p>• 广珠城际：是广东省境内一条连接广州、佛山、中山、珠海的客运专线铁路，全长 154.635 千米，共设 18 座车站。根据广珠城际于 2019 年 1 月发布的公开数据，广珠城际月均发送旅客已达到 500 万人次，已成为粤港澳大湾区珠江口西岸最重要的大运量公交线路。</p>
+                        <p>• 珠机城轨：全称为珠海市区至珠海机场城际轨道交通，起自广珠城轨珠海站，终至珠海机场站，全程 39.475 千米，由于多个站点设置于地下，所以也被称之为珠海 “地铁”。截至 2020 年，珠海境内设有珠海站、珠海北站、横琴站、唐家湾站、明珠站、前山站、湾仔北站、湾仔站、十字门站、横琴北站，在建车站为井湾站、鹤洲南站、三灶东站、珠海机场站。</p>
+                        
+                        <h2 id="transportation-railway-freight">    3.2 货运铁路</h2>
+                        <p>广珠铁路是一条纵贯珠三角西岸的铁路，连接广州、佛山、江门、珠海四市，线路全长 186.23 千米，并以货运为主。</p>
+                        
+                        <h2 id="transportation-port">4. 港口</h2>
+                        <p>特区诞生初期，珠海临海而无海港，仅有零星小规模的渔港和内河港。</p>
+                        <p>1982 年，九洲港建成并开港。</p>
+                        <p>1988 年，珠海提出 “以港兴市、以市促港” 的发展战略，开始筹建高栏港。</p>
+                        <p>1993 年高栏港改名为珠海港。</p>
+                        <p>2000 年，珠海港发展成为中国沿海主枢纽港之一。</p>
+                        <p>2010 年 8 月 4 日，珠海港正式获得国家交通运输部、广东省政府联合批复成为国家综合运输体系的重要枢纽和全国沿海主要港口之一，珠海港作为香港港集装箱 “喂给港” 地位得到彻底改变。</p>
+                        <p>2013 年以来，高栏港主港区建设了 10 万吨级以上大型码头 7 个。港口集装箱、大宗干散货和石油及其制品等货物的运输规模大幅增长，到港船型不断呈现大型化。</p>
+                        <p>2013 年，珠海港货物吞吐量突破亿吨大关，2019 年达到 1.38 亿吨。</p>
+                        <p>截至 2019 年末珠海港已有泊位 168 个，其中生产性泊位 160 个、非生产性泊位 8 个，万吨级以上生产性泊位 29 个，设计年通过能力 1.66 亿吨，集装箱吞吐能力 268 万标箱。其中，高栏港区生产性泊位 75 个，万吨级以上生产性泊位 28 个，设计年通过能力 1.51 亿吨，占全港通过能力的 91%。</p>
+                        <p>截至 2020 年，珠海港已形成以西部的高栏港区为主体、东部的万山以及九洲、香洲、唐家、洪湾、斗门 “一港七区” 共同发展的发展格局。</p>
+                        <p>九洲港位于中心城区九洲洋之滨，是国家一类开放口岸，中国最大的水路客运口岸。香洲港位于中心城区香洲湾畔，是珠海城区与东部海岛的旅游交通枢纽。</p>
+                        
+                        <h2 id="transportation-air">5. 航空</h2>
+                        <p>1983 年 10 月，珠海直升机场建成并进行试机，开始为勘探及开发南海油气田提供服务，同年 12 月底，珠海至广州直升机民航航线正式开通。</p>
+                        <p>1990 年 10 月，珠海三灶机场通航，并于 1993 年 7 月被批准为国内民用机场。</p>
+                        <p>1995 年弃用三灶旧机场，珠海机场投入运营，成为当时国内最大且现代化程度最高的机场。</p>
+                        <p>1995 年 6 月珠海机场通航，开航当年仅完成旅客吞吐量 25.4 万人次，至 2000 年旅客吞吐量才 57.9 万人次，2007 年旅客吞吐量 104.1 万人次。</p>
+                        <p>2011-2019 年，旅客吞吐量年均增长 23.6%，从 2010 年的 182 万人次跃升至 2017 年的 922 万人次，到 2018 年，突破了千万人次大关，达 1122 万人次。</p>
+                        <p>2019 年，珠海机场旅客吞吐量达到 1228.3 万人，同比增长 9.5%，为 2000 年的 21.9 倍，全国民航机场旅客吞吐量排名由 2016 年的第 40 名跃升为第 35 名，排名上升 5 位。同时，执行定期航班的航空公司增至 31 家，全年航线通达航点达 86 个，平均每周定期出港航班 1662 架次。</p>
+                        
+                        <h2 id="transportation-air-passenger">    5.1 客运机场</h2>
+                        <p>珠海机场位于珠江口西岸的珠海市金湾区金海中路，东邻中国香港、中国澳门，北接中山，西连江门、阳江、茂名和湛江。珠海机场按照 ICAO4E 级标准规划设计和建设，1995 年 6 月建成通航，首期建成长 4000 米跑道和滑行道各一条，可满足 B747-400 等大型客、货机起降。停机坪面积 27.7 万平方米，近机位（廊桥位）17 个，远机位 6 个。候机楼面积 9.16 万平方米。年保障能力为：飞机起降 10 万架次，旅客吞吐量 1100 万人次，货邮吞吐量 60 万吨，高峰小时起降 23 架次、旅客吞吐量 6000 人次。</p>
+                        
+                        <h2 id="transportation-air-general">    5.2 通用机场</h2>
+                        <p>• 珠海莲洲通用机场：是中国首座政企合建的通用机场，为一类通用机场，近期飞行区等级为 2B、远期飞行区等级为 3C。主要开展应急救援、飞行培训、通用航空展览、航空摄影和测量、灾害监测等业务，并提供飞机组装、飞机试飞、飞机展销、飞机维修维护、私人飞机托管及加油等服务。</p>
+                        <p>• 珠海九洲机场：为 A1 类通用机场，于 1991 年建成，机场跑道全长 450 米，宽 30 米，可供大型直升机和小型公务机起降，拥有 8 个停机位和 5 个机库，占地面积约 210 亩。</p>
+                        
+                        <h2 id="transportation-public">6. 公共交通</h2>
+                        
+                        <h2 id="transportation-vehicles">    6.1 机动车保有量</h2>
+                        <p>截至 2022 年末，珠海市民用机动车保有量达 97.06 万辆，比上年末增长 7.1%。其中，私人汽车 79.44 万辆，增长 8.4%。民用轿车保有量 54.55 万辆，增长 7.6%。其中，私人轿车 50.87 万辆，增长 8.1%。</p>
+                        
+                        <h3 id="transportation-vehicles-car">        6.1.1 小汽车</h3>
+                        <p>小汽车是珠海市居民主要的交通工具之一，随着经济的发展，小汽车保有量持续增长。</p>
+                        
+                        <h3 id="transportation-vehicles-bus">        6.1.2 公交车</h3>
+                        <p>珠海市的公交车网络覆盖广泛，为市民提供了便捷的公共交通服务。</p>
+                        
+                        <h2 id="transportation-station">    6.2 客运站</h2>
+                        <p>珠海市有拱北汽车客运站、拱北口岸岐关车站、香洲长途汽车客运站、吉大旅游客运中心站、上冲长途汽车客运站五个客运站。</p>
+                        <p>截至 2022 年 3 月，珠海市运营线路 209 条，其中：“K” 字头快线 12 条、“B” 字头干线 12 条、“Z” 字头微公交 64 条、“L” 字头及双层巴士观光线 5 条、常规线路 116 条。此外，珠海市打造了 3 条粤港澳大湾区特色精品旅游专线，途经港珠澳大桥公路口岸、珠海渔女、日月贝等珠海热门旅游景点。首创双层巴士音乐餐车，以 “科技车厢 + 娱乐主题” 丰富观光旅游新形式。</p>
+                        
+                        <h2 id="transportation-bus">    6.3 公交车</h2>
+                        <p>珠海市内公交线路遍及城乡。截至 2021 年末，共有公交车辆 2446 辆，公交线路 209 条，行驶总里程 17492 万千米，客运量 30333 万人次。</p>
+                        
+                        <h2 id="transportation-taxi">    6.4 计程车</h2>
+                        <p>珠海计程车服务地区分为主城区、斗门区、珠海机场三类，车型有捷达、现代、标致、帕萨特和英伦等。明码标价，打表收费。</p>
+                        
+                        <h1 id="history-culture">二、历史文化</h1>
+                        
+                        <h2 id="history-culture-overview">1. 综述</h2>
+                        <p>珠海市的历史文化悠久。其艺术主要有民歌和民间舞蹈。</p>
+                        <p>市内有各级文物保护单位共有 73 处，其中全国重点文物保护单位（苏兆征故居、石溪摩崖石刻、杨氏大宗祠等），珠海市文物保护单位 39 处（中山纪念亭、前山寨城墙、竹仙洞摩崖群等），区级文物保护单位 8 处（马南宝古墓、革命烈士纪念碑等）。</p>
+                        <p>还有形式多样的非物质文化遗产，如国家级 4 项（斗门水上婚嫁、装泥鱼、三灶鹤舞、一指禅推拿），省级 12 项，市级 28 项。市级以上非物质文化遗产代表性传承人 36 人，其中，国家级传承人 3 人（陈福炎、韩竞生、郭幸福），省级传承人 12 人。有省级传承基地 2 个，市级传承基地 14 个。</p>
+                        
+                        <h2 id="history-culture-local">2. 地方文化</h2>
+                        <p>珠海文化属于香山文化，与中山、澳门同宗同源，是百越文化、中原文化、海外文化交汇碰撞的产物，也是广府文化与西方文化结合的产物。历史上，珠海属于广府地区，广府文化是秦始皇统一中国时带入的中原文化和岭南百越文化结合的产物。</p>
+                        <p>公元前 2000 多年，珠海地区已有先进的渔业经济，先民创造出一种不同于农耕文明与游牧文明的早期人类生存方式 —— 海洋渔业文明。珠海地区自古为海上贸易的重要节点，唐宋以后，中国对外贸易中心由北方的河西走廊逐渐转移到南方和东南沿海，珠海地区是中国南部城市广州到阿拉伯国家海上商道重要 “驿站”。郑和七下西洋，多次通过珠海海域。明清时期，珠海地区浪白澳海域是外国商船来华的重要泊船地，成为中国重要的对外贸易口岸。澳门开埠后，珠海海域商船往来更为繁忙。</p>
+                        
+                        <h2 id="history-culture-xiangshan">3. 香山文化</h2>
+                        <p>珠海人文历史源远流长，自古以来便是岭南文化重镇之一。珠海与中山、中国澳门同属香山县。血缘同宗，历史同源，文脉同根，同属岭南文化、香山文化生态群落。珠海地域文化是香山文化的重要组成部分，与外来文化的长期交流、碰撞、融合过程中，形成了海纳百川、兼收并蓄的精神品格，对外来的新鲜事物敢于、善于和勇于接受。香山文化是广府文化与西方文化结合的产物。</p>
+                        
+                        <h2 id="history-culture-guangfu">4. 广府文化</h2>
+                        <p>珠海，地处岭南广府文化的核心区，在历史上就属于广府地区，广府文化又是秦始皇统一中国时带入的中原文化和岭南百越文化结合的产物。从广义上来说，所有在珠海出生、成长的市民都可以称为广府人。过去是广府人走向海外的重要起航地，珠海城市特质与广府文化高度契合。</p>
+                        
+                        <h2 id="history-culture-danjia">5. 疍家文化</h2>
+                        <p>疍家人是外来人口与当地融合的一个案例，疍家人也称作水上人，广泛分布于珠江水系的江面和沿海地区，他们以舟楫为家，傍水而生。疍家文化历史底蕴深厚、区域辐射辽阔，珠海作为珠江三角洲中心城市之一，处于疍家文化的中心地带，连接大湾区其他疍家文化城市。</p>
+                        <p>珠海斗门正是疍家文化沉淀丰厚的原始地方，具有疍家文化特色的服饰饮食、婚丧嫁娶、待客礼仪、节庆游乐、民族工艺、建筑风格等，在当地形成了别具一格的民俗文化景观。</p>
+                        
+                        <h2 id="history-culture-hakka">6. 客家文化</h2>
+                        <p>珠海市在明清时期就有大量的客家人从梅州、河源、韶关、清远、惠州、揭阳、江西、广西和福建迁入。据《珠海村情》记载，客家村落多达 98 个自然村，本地客家人口 36 万，新老客家总人数占珠海人口的四分之一。</p>
+                        
+                        <h2 id="history-culture-dialect">7. 方言</h2>
+                        <p>珠海市有粤、客家和闽等种方言，以粤方言为主。</p>
+                        <p>1953 年后，随着非粤籍人员的流入，珠海地区出现北方方音。</p>
+                        <p>80 年代后，非粤音人口大批流入，但珠海方言仍以粤方言为主，其他方言为辅。</p>
+                        <p>90 年代珠海市人口分布在沿海地带和岛屿上，其粤方言分布在香洲区、横琴区、万山区、平沙区、红旗区、三灶区和斗门县的大部份乡镇，根据其内部差异，又分为西北部地区粤音、南北部地区粤音和水上话音三大类。</p>
+                        <p>客家方音分布香洲区、三灶区和斗门县的部份乡镇，平沙区、红旗区和横琴区的少部份人也操客家话。</p>
+                        <p>闽方音主要分布在淇澳区、平沙区、香洲区和三灶区有少部份人操闽方音。</p>
+                    </div>
+                    
+                    <!-- 侧边栏导航 -->
+                    <div class="sidebar-nav">
+                        <h3>文章大纲</h3>
+                        <ul class="sidebar-menu" id="sidebar-menu">
+                            <!-- 侧边栏内容将通过JavaScript动态生成 -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 侧边栏高亮JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            function initSidebarHighlight() {
+                // 获取所有一级、二级和三级标题
+                const headings = document.querySelectorAll('.content-area h1[id], .content-area h2[id], .content-area h3[id]');
+                
+                // 创建邻接表存储标题关系
+                const headingMap = new Map();
+                let currentLevel1 = null;
+                let currentLevel2 = null;
+                
+                // 遍历标题构建层级关系
+                headings.forEach(heading => {
+                    const id = heading.id;
+                    const text = heading.textContent;
+                    const level = parseInt(heading.tagName.substring(1));
+                    
+                    if (level === 1) {
+                        currentLevel1 = id;
+                        headingMap.set(id, {
+                            text: text,
+                            level: level,
+                            children: [],
+                            element: heading
+                        });
+                        currentLevel2 = null; // 重置二级标题
+                    } else if (level === 2 && currentLevel1) {
+                        currentLevel2 = id;
+                        const level2Item = {
+                            id: id,
+                            text: text,
+                            level: level,
+                            children: [],
+                            element: heading
+                        };
+                        headingMap.get(currentLevel1).children.push(level2Item);
+                    } else if (level === 3 && currentLevel2) {
+                        // 找到对应的二级标题，并添加三级标题作为其子节点
+                        const level1Item = headingMap.get(currentLevel1);
+                        if (level1Item) {
+                            const level2Item = level1Item.children.find(item => item.id === currentLevel2);
+                            if (level2Item) {
+                                level2Item.children.push({
+                                    id: id,
+                                    text: text,
+                                    level: level,
+                                    element: heading
+                                });
+                            }
+                        }
+                    }
+                });
+                
+                // 生成侧边栏菜单
+                const sidebarMenu = document.getElementById('sidebar-menu');
+                sidebarMenu.innerHTML = '';
+                
+                headingMap.forEach((heading, id) => {
+                    // 创建一级菜单项
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a href="#${id}">${heading.text}</a>`;
+                    
+                    // 如果有二级标题，创建二级菜单
+                    if (heading.children.length > 0) {
+                        const ul2 = document.createElement('ul');
+                        heading.children.forEach(child => {
+                            const childLi = document.createElement('li');
+                            childLi.innerHTML = `<a href="#${child.id}">${child.text}</a>`;
+                            
+                            // 如果有三级标题，创建三级菜单
+                            if (child.children && child.children.length > 0) {
+                                const ul3 = document.createElement('ul');
+                                child.children.forEach(grandchild => {
+                                    const grandchildLi = document.createElement('li');
+                                    grandchildLi.innerHTML = `<a href="#${grandchild.id}">${grandchild.text}</a>`;
+                                    ul3.appendChild(grandchildLi);
+                                });
+                                childLi.appendChild(ul3);
+                            }
+                            
+                            ul2.appendChild(childLi);
+                        });
+                        li.appendChild(ul2);
+                    }
+                    
+                    sidebarMenu.appendChild(li);
+                });
+                
+                // 更新高亮状态的核心函数
+                function updateHighlight() {
+                    // 滚动高亮逻辑，总是执行，不依赖URL哈希
+                    let currentHeading = null;
+                    
+                    // 遍历所有标题，找到当前视窗中最上面的标题
+                    headings.forEach(heading => {
+                        const rect = heading.getBoundingClientRect();
+                        // 标题顶部在视口顶部下方100px以内或上方，视为当前标题
+                        if (rect.top <= 100) {
+                            currentHeading = heading;
+                        }
+                    });
+                    
+                    // 移除所有高亮状态
+                    document.querySelectorAll('.sidebar-menu li').forEach(li => {
+                        li.classList.remove('active');
+                    });
+                    
+                    if (currentHeading) {
+                        const id = currentHeading.id;
+                        const level = parseInt(currentHeading.tagName.substring(1));
+                        
+                        // 直接通过href选择器找到对应的链接
+                        const link = document.querySelector(`.sidebar-menu a[href="#${id}"]`);
+                        if (link) {
+                            let li = link.parentElement;
+                            li.classList.add('active');
+                            
+                            // 根据标题级别高亮父级标题
+                            if (level === 2) {
+                                // 二级标题，高亮其父级一级标题
+                                let parentLi = li.parentElement.parentElement;
+                                parentLi.classList.add('active');
+                            } else if (level === 3) {
+                                // 三级标题，高亮其父级二级标题和父父级一级标题
+                                let parentLi = li.parentElement.parentElement;
+                                parentLi.classList.add('active');
+                                let grandparentLi = parentLi.parentElement.parentElement;
+                                grandparentLi.classList.add('active');
+                            }
+                        }
+                    }
+                }
+                
+                // 初始执行一次
+                updateHighlight();
+                
+                // 添加滚动事件监听，不使用节流，确保实时响应
+                window.addEventListener('scroll', updateHighlight);
+                
+                // 监听hashchange事件，处理URL哈希变化
+                window.addEventListener('hashchange', updateHighlight);
+                
+                // 监听点击事件，处理侧边栏点击
+                document.querySelector('.sidebar-menu').addEventListener('click', function(e) {
+                    if (e.target.tagName === 'A') {
+                        // 立即执行一次，然后延迟执行，确保页面滚动后高亮正确
+                        updateHighlight();
+                        setTimeout(updateHighlight, 100);
+                    }
+                });
+                
+                // 监听页面加载完成事件
+                window.addEventListener('load', updateHighlight);
+            }
+            
+            // 初始化侧边栏高亮
+            initSidebarHighlight();
+        });
+    </script>
+</body>
+</html>

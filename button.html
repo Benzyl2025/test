@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki 实用组件</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* 组件演示容器 */
+        .component-demo {
+            margin-bottom: 50px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .demo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        
+        /* 按钮包装器 - 用于包含按钮和文字，实现分离定位 */
+        .button-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 200px;
+            height: 200px;
+        }
+        
+        /* 主页动画按钮样式 */
+        .breathing-button-container {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(144, 238, 144, 0.3);
+        }
+        
+        /* 按钮图片样式 */
+        .button-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        /* 鼠标悬停时整个按钮的呼吸效果 */
+        .breathing-button-container:hover {
+            animation: breathing 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(144, 238, 144, 0.5);
+        }
+        
+        /* 鼠标悬停时图片的效果 - 保持原大小，不随容器缩放 */
+        .breathing-button-container:hover .button-image {
+            box-shadow: 0 0 20px rgba(144, 238, 144, 0.5);
+        }
+        
+        /* 鼠标离开时停止呼吸灯效果 */
+        .breathing-button-container, .breathing-button-container .button-image {
+            transition: all 0.3s ease;
+        }
+        
+        /* 呼吸灯动画 */
+        @keyframes breathing {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+        
+        /* 点击提示文字样式 - 独立于按钮容器 */
+        .click-to-go {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            /* 固定定位，不受按钮容器影响 */
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: rgba(236, 212, 3, 0.918);
+            font-family: 'Eras Bold ITC', sans-serif;
+            font-size: 26px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            letter-spacing: 1px;
+            pointer-events: none;
+        }
+        
+        /* 鼠标悬停在包装器上时显示点击提示 */
+        .button-wrapper:hover .click-to-go {
+            opacity: 1;
+        }
+        
+        /* 单个单词样式 */
+        .click-word {
+            display: block;
+            margin: 1px 0;
+            text-shadow: 
+                -1px -1px 0 rgba(144, 238, 144, 0.8),
+                1px -1px 0 rgba(144, 238, 144, 0.8),
+                -1px 1px 0 rgba(144, 238, 144, 0.8),
+                1px 1px 0 rgba(144, 238, 144, 0.8),
+                0 2px 4px rgba(0, 0, 0, 0.5);
+            -webkit-text-stroke: 1px rgba(144, 238, 144, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <h1>Wiki 实用组件</h1>
+    <p>以下是为优化 Wiki 内容呈现效果和使用体验设计的实用组件</p>
+    
+    <!-- 主页动画按钮演示 -->
+    <div class="component-demo">
+        <h2>1. 主页动画按钮</h2>
+        <div class="demo-container">
+            <!-- 按钮容器和文字分开为两个独立对象 -->
+            <div class="button-wrapper">
+                <!-- 呼吸灯按钮容器 -->
+                <div class="breathing-button-container">
+                    <!-- 按钮图片 -->
+                    <img src="flower.jpg" alt="杜鹃花按钮" class="button-image">
+                </div>
+                <!-- 点击提示文字 - 独立于按钮容器 -->
+                <div class="click-to-go">
+                    <div class="click-word">Click</div>
+                    <div class="click-word">to</div>
+                    <div class="click-word">go</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 主页动画按钮JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取按钮包装器（包含按钮和文字）
+            const buttonWrapper = document.querySelector('.button-wrapper');
+            
+            // 监听点击事件，实现页面跳转
+            buttonWrapper.addEventListener('click', function() {
+                // 这里可以替换为实际的跳转链接
+                window.location.href = 'https://example.com/wiki-home';
+            });
+        });
+    </script>
+</body>
+</html>
